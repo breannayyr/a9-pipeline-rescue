@@ -53,6 +53,9 @@ jobs:
 
   build:
     name: Build
+    permissions:
+      contents: read
+      id-token: write
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
@@ -83,6 +86,9 @@ jobs:
 
   deploy-dev:
     name: Deploy dev
+    permissions:
+      contents: read
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -116,6 +122,9 @@ jobs:
 
   deploy-prod:
     name: Deploy prod (needs approval)
+    permissions:
+      contents: read
+      id-token: write
     needs: [build, deploy-dev]
     runs-on: ubuntu-latest
     environment:
